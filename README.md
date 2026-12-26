@@ -6,6 +6,20 @@ I built the original simulator to prepare for my opponents at the Inter IIT Spor
 
 This repository is the generalized public implementation. It retains the probability model, training pipeline, exploit search and practice interface, but not the individual player archives or trained parameters from the tournament.
 
+![Opponent preparation workspace showing engine lines, exploit arrows and predicted replies](docs/workspace.png)
+
+*Actual running demo: a synthetic opponent and uniform prior with Stockfish analysis. The screenshot shows progressive search, not tournament-specific predictions.*
+
+## A decision on move four
+
+**[Try the interactive opening example](https://xlakshay1.github.io/ChessSimulator-InterIIT-Public/)** · [Source](docs/index.html) · [Generate engine scores](demo_scores.py)
+
+After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6, Stockfish 17.1 Lite at depth 15 rated 4.d3 at +0.29 and 4.d4 at +0.10. But after 4.d4 Bc5, White can take the bishop. How often would Black have to play that way for you to choose the sharper line?
+
+The demo compares three candidates using a hypothetical …Bc5 frequency and each baseline and precomputed scores. The full application below evaluates positions locally with a wider search.
+
+**[Public game study and calibration plot](docs/study.md)** · In 665 held-out opening decisions, the model with a uniform prior ranked the played move first 24.1% of the time. It was underconfident. The study includes the split, ablations, a preparation miss and instructions for a separate Maia run.
+
 ## The problem
 
 A conventional engine chooses moves assuming optimal replies. Against a particular human opponent, a slightly inferior move can be preferable if their likely responses lead to a larger expected advantage. The model estimates that trade-off without recommending moves that sacrifice too much objective evaluation.
@@ -45,10 +59,6 @@ The search considers a bounded shortlist of replies and reports probability cove
 - Compare Stockfish's top lines with practical exploit candidates and probable replies.
 - Explore opening branches and annotated variations, import/export PGNs, save lines and train missed chances.
 - View progressive analysis, choose search depth, and switch to blind practice.
-
-![Opponent preparation workspace showing engine lines, exploit arrows and predicted replies](docs/workspace.png)
-
-*Actual running demo: a synthetic opponent and uniform prior with Stockfish analysis. The screenshot shows progressive search, not tournament-specific predictions.*
 
 ## Quick start
 
