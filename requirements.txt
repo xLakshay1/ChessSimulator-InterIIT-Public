@@ -1,0 +1,5 @@
+chess>=1.11.2
+torch>=2.4
+numpy>=1.26
+scipy>=1.12
+maia3 @ git+https://github.com/CSSLab/maia3.git

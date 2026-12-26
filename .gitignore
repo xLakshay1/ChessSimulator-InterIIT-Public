@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+node_modules/
+vendor/chessground/
+local_data/*
+!local_data/.gitkeep
+*.pgn
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.log

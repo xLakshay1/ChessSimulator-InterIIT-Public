@@ -1,0 +1,9 @@
+{
+  "name": "interiit-chess-rehearsal",
+  "version": "1.0.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {"build:board": "node build-board.mjs"},
+  "dependencies": {"@lichess-org/chessground": "10.5.0"},
+  "devDependencies": {"esbuild": "0.28.1"}
+}
