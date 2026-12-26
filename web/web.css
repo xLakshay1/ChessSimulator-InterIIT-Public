@@ -1,0 +1,189 @@
+.top nav {
+  flex-wrap: wrap;
+}
+.top nav button,
+.top nav select,
+.top nav a {
+  background: none;
+  color: #c6d1d4;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.top nav button:hover,
+.top nav a:hover {
+  background: #273337;
+}
+.top nav button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: #fff;
+}
+.top nav select {
+  background: #263338;
+  border-radius: 4px;
+}
+#lesson {
+  font-size: 13px;
+  color: #c0ded4;
+  border-left: 2px solid var(--accent);
+  padding: 3px 9px;
+  margin: 2px 0 6px;
+}
+#compare {
+  width: min(680px, 95vw);
+  max-height: 85dvh;
+  background: #1b252a;
+  color: var(--text);
+  border: 1px solid #495960;
+  border-radius: 8px;
+}
+#compare::backdrop {
+  background: #000a;
+}
+#compare h3 {
+  margin: 14px 0 5px;
+  border-top: 1px solid #47545a;
+  padding-top: 10px;
+  color: var(--green);
+}
+#compare button {
+  margin: 4px 4px 5px 0;
+}
+#compare small {
+  display: block;
+  margin-bottom: 6px;
+}
+#compare a {
+  color: var(--blue);
+}
+#compare p {
+  font-size: 14px;
+}
+#compare .treeHeader {
+  position: sticky;
+  top: -16px;
+  background: #1b252a;
+  padding: 8px 0;
+}
+#compare .treeHeader button {
+  margin-left: auto;
+}
+[hidden] {
+  display: none !important;
+}
+@media (min-width: 900px) {
+  .top {
+    gap: 14px;
+    padding: 0 1.5vw;
+  }
+  .top nav {
+    gap: 0;
+  }
+  .top nav > * {
+    white-space: nowrap;
+  }
+  #liveAnalysis {
+    max-height: 52%;
+  }
+}
+@media (max-width: 1050px) {
+  .top {
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 6px 2vw;
+  }
+  .top nav button,
+  .top nav a,
+  .top nav select {
+    padding: 5px 7px;
+  }
+  body {
+    overflow: auto;
+  }
+  main {
+    height: auto;
+  }
+  aside {
+    max-height: none;
+    height: auto;
+    overflow: visible;
+  }
+  #liveAnalysis {
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 899px) {
+  .top nav {
+    gap: 3px;
+  }
+  .top .brand {
+    font-size: 18px;
+  }
+  .top nav > * {
+    font-size: 12px;
+  }
+  article,
+  aside,
+  main,
+  .positionHeader,
+  .movePanel,
+  #liveAnalysis {
+    min-width: 0;
+    max-width: 100%;
+  }
+  article {
+    width: min(96vw, 64svh);
+  }
+  .toolbar {
+    margin-left: 0;
+  }
+  #liveAnalysis .pv {
+    overflow-x: auto;
+  }
+  #board {
+    min-width: 0;
+  }
+  .board-frame {
+    grid-template-columns: 15px minmax(0, 1fr);
+  }
+  .detailTabs {
+    flex-wrap: wrap;
+  }
+  .toolbar .action {
+    min-height: 32px;
+  }
+  #keyboard {
+    flex-wrap: wrap;
+  }
+  .practiceControls {
+    flex-wrap: wrap;
+  }
+  .treeHeader {
+    flex-wrap: wrap;
+  }
+}
+.cg-wrap coords.files {
+  left: 0;
+  bottom: 0;
+  font-size: 10px;
+  text-align: right;
+}
+.cg-wrap coords.files coord {
+  padding-right: 3px;
+}
+.cg-wrap coords.ranks {
+  right: 0;
+  top: 0;
+  font-size: 10px;
+}
+#comparison .insight {
+  padding: 10px;
+  background: #233c34;
+  color: #dbffeb;
+  border-left: 3px solid var(--accent);
+}
+.cg-wrap coords.ranks coord { transform: none; }

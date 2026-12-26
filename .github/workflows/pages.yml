@@ -1,0 +1,39 @@
+name: Publish rehearsal board
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['web/**', 'board.html', 'board.js', 'practice.css', 'build-board.mjs', 'package*.json', '.github/workflows/pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci
+          npm run build:board
+          npm ci --prefix web --ignore-scripts
+          python web/build.py
+          node --input-type=module --check < site/app.js
+          curl -fL --retry 3 https://codeload.github.com/nmrugg/stockfish.js/zip/602fd7e1a571a2be71f242942db90483731f2a1f -o site/stockfish-source.zip
+          unzip -tq site/stockfish-source.zip
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

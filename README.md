@@ -1,6 +1,6 @@
 # ChessSimulator — Inter IIT
 
-**[Try a position in your browser](https://xlakshay1.github.io/ChessSimulator-InterIIT-Public/)** · [Results on public games](docs/study.md) · [Run locally](#quick-start)
+**[Play the simulator](https://xlakshay1.github.io/ChessSimulator-InterIIT-Public/)** · [Results on public games](docs/study.md) · [Run locally](#quick-start)
 
 I built the original simulator to prepare for my opponents at the Inter IIT Sports Meet, where I played Board 1 for IIT (ISM) Dhanbad and scored 5/6. I wanted to rehearse the lines my next opponent was actually likely to play.
 
@@ -10,13 +10,17 @@ This repository is the generalized public implementation. It retains the probabi
 
 *Actual running demo: a synthetic opponent and uniform prior with Stockfish analysis. The screenshot shows progressive search, not tournament-specific predictions.*
 
-## A decision on move four
+## Would I prepare the same line against both players?
 
-**[Try the interactive opening example](https://xlakshay1.github.io/ChessSimulator-InterIIT-Public/)** · [Source](docs/index.html) · [Generate engine scores](demo_scores.py)
+[Open the board](https://xlakshay1.github.io/ChessSimulator-InterIIT-Public/) as Black after **1.e4 e5 2.Nf3 Nc6 3.Bc4**. Play **3…Bc5** against A. Restart the line, switch to B and play it again.
 
-After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6, Stockfish 17.1 Lite at depth 15 rated 4.d3 at +0.29 and 4.d4 at +0.10. But after 4.d4 Bc5, White can take the bishop. How often would Black have to play that way for you to choose the sharper line?
+A played the Evans Gambit (4.b4) in 12 of 14 generated games here. The model puts 72.7% on it after blending in Maia. Against B, that falls to 10.5% and the main line becomes 4.c3. That changes what I need to study before the game.
 
-Using these precomputed scores, 4.d4 overtakes 4.d3 when the hypothetical chance of …Bc5 exceeds 19/423, about 4.5%. The slider applies the same probability to each candidate. The full application below evaluates positions locally with a wider search.
+On the starting board, open **Compare profiles**. In a depth-13 run, 4.b4 alone contributed 0.53 pawns to Black’s expected gain against A, enough to cover the 0.34-pawn cost of choosing …Bc5. Against B the entire shortlist contributed only 0.25. Try a different depth and see if the same decision holds. These are shallow engine estimates.
+
+**Sicilian · 6.Qb3** reconstructs a position from my preparation miss. I had focused on 2.Nc3. After 2.Nf3 I ended up chasing the queen with …Na5 and missed the central break …d5. Play both moves and follow the engine lines.
+
+The [browser build](web/) uses the same board and analysis interface as the local app. Its two fictional profiles cover 48 positions. Stockfish runs live in the browser and takes over outside those lines. The full local app can train on your own games.
 
 ## Does the player history help?
 

@@ -6,7 +6,9 @@ Original application copyright © 2026 Lakshay Kumar Ganda, AGPL-3.0-only. This 
 | --- | --- | --- |
 | Chessground | https://github.com/lichess-org/chessground | GPL-3.0-or-later. Board JS and CSS are generated locally from @lichess-org/chessground 10.5.0 using build-board.mjs, including its upstream source and license. |
 | python-chess | https://github.com/niklasf/python-chess | GPL-3.0-or-later; install from Python package registry. |
-| Stockfish | https://github.com/official-stockfish/Stockfish | GPL-3.0; external executable communicating over UCI. Not distributed with this project. |
+| Stockfish | https://github.com/official-stockfish/Stockfish | GPL-3.0; the local application uses an external UCI executable. |
+| Stockfish.js | https://github.com/nmrugg/stockfish.js | The browser build serves 17.1 Lite single-threaded, GPL-3.0, with [source](https://xlakshay1.github.io/ChessSimulator-InterIIT-Public/stockfish-source.zip), [authors](https://xlakshay1.github.io/ChessSimulator-InterIIT-Public/authors.txt) and [license](https://xlakshay1.github.io/ChessSimulator-InterIIT-Public/stockfish-license.txt). |
+| chess.js | https://github.com/jhlywa/chess.js | 1.4.0, [BSD-2-Clause](https://xlakshay1.github.io/ChessSimulator-InterIIT-Public/chess-license.txt). |
 | Maia-3 | https://github.com/CSSLab/maia3 | AGPL-3.0; official inference implementation. Model weights are downloaded separately; see their model cards for terms. |
 | PyTorch | https://github.com/pytorch/pytorch | BSD-style license |
 | NumPy | https://github.com/numpy/numpy | BSD-3-Clause |
