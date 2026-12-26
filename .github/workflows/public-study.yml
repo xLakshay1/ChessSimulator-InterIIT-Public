@@ -1,0 +1,45 @@
+name: Public game study
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/public-study.yml"
+      - "public_eval.py"
+      - "prediction.py"
+      - "profile_model.py"
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU inference dependencies
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt matplotlib
+      - name: Extract fixed public sample and verify baseline
+        run: |
+          mkdir -p local_data
+          npm pack chess.js@1.4.0 --ignore-scripts --pack-destination local_data
+          tar -xOf local_data/chess.js-1.4.0.tgz package/benchmarks/benchmark.pgn > local_data/sample.pgn
+          python public_eval.py local_data/sample.pgn > local_data/check.json
+          diff docs/public-results.json local_data/check.json
+      - name: Evaluate Maia and adapted profile variants
+        run: |
+          python public_eval.py local_data/sample.pgn --maia > local_data/maia.json
+          python plot_calibration.py local_data/maia.json local_data/maia.svg
+          python -c 'import json; d=json.load(open("local_data/maia.json")); print(json.dumps(d))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-study
+          path: |
+            local_data/maia.json
+            local_data/maia.svg
