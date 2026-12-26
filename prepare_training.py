@@ -1,4 +1,5 @@
 """Convert an owned/permitted black-player local PGN archive to training JSON."""
+
 import json
 from pathlib import Path
 import chess

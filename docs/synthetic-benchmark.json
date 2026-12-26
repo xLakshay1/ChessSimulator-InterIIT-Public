@@ -1,0 +1,70 @@
+{
+  "dataset": "synthetic_seed_17",
+  "prior": "uniform",
+  "target_color": "white",
+  "train_games": 140,
+  "holdout_games": 60,
+  "positions": 480,
+  "metrics": {
+    "prior": {
+      "all": {
+        "positions": 480,
+        "top1": 0.029167,
+        "top3": 0.08125,
+        "log_loss": 3.293062
+      },
+      "seen": {
+        "positions": 81,
+        "top1": 0.037037,
+        "top3": 0.08642,
+        "log_loss": 3.041613
+      },
+      "unseen": {
+        "positions": 399,
+        "top1": 0.027569,
+        "top3": 0.080201,
+        "log_loss": 3.344108
+      }
+    },
+    "prior_plus_book": {
+      "all": {
+        "positions": 480,
+        "top1": 0.039583,
+        "top3": 0.1125,
+        "log_loss": 3.295363
+      },
+      "seen": {
+        "positions": 81,
+        "top1": 0.098765,
+        "top3": 0.271605,
+        "log_loss": 3.055249
+      },
+      "unseen": {
+        "positions": 399,
+        "top1": 0.027569,
+        "top3": 0.080201,
+        "log_loss": 3.344108
+      }
+    },
+    "prior_plus_book_and_features": {
+      "all": {
+        "positions": 480,
+        "top1": 0.11875,
+        "top3": 0.33125,
+        "log_loss": 2.953305
+      },
+      "seen": {
+        "positions": 81,
+        "top1": 0.098765,
+        "top3": 0.320988,
+        "log_loss": 2.961236
+      },
+      "unseen": {
+        "positions": 399,
+        "top1": 0.122807,
+        "top3": 0.333333,
+        "log_loss": 2.951695
+      }
+    }
+  }
+}

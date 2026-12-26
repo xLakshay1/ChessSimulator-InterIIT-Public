@@ -1,0 +1,25 @@
+name: Checks
+on:
+  push:
+  pull_request:
+jobs:
+  lightweight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: python -m pip install -r requirements-demo.txt
+      - run: sudo apt-get update && sudo apt-get install -y stockfish
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q *.py
+      - run: python benchmark_profiles.py --output /tmp/benchmark.json
+      - run: diff docs/synthetic-benchmark.json /tmp/benchmark.json
+      - run: npm ci
+      - run: npm run build:board
+      - run: node --check board.js
