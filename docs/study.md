@@ -4,6 +4,28 @@ I used the 100-game Lichess sample distributed with [chess.js 1.4.0](https://www
 
 For each returning player with the same colour, I held out their last game by UTC start time. The sample covers a single date. Only the first 24 plies of each game enter the experiment. All earlier games receive equal weight. The 57 player-colour groups contribute 665 decisions. Both players in a game may qualify, and decisions within games are correlated.
 
+## Does personalisation improve Maia?
+
+**Yes on familiar positions in this sample. On new positions the answer depends on the metric.** I fixed Maia-3 5M at 1800 for both sides, then compared three policies on identical decisions.
+
+| Policy | Top 1 | Top 3 | Log loss ↓ | Top 1 on 88 familiar positions | Top 1 on 577 new positions |
+|---|---:|---:|---:|---:|---:|
+| Maia alone | 46.17% | 75.19% | 1.667 | 45/88 | 262/577 |
+| + repertoire | **49.32%** | 76.54% | 1.599 | 66/88 | 262/577 |
+| + repertoire and features | 49.02% | **77.59%** | **1.587** | 67/88 | 259/577 |
+
+The full model made 19 extra first-choice hits overall. All the net improvement came from positions that had appeared in the player’s earlier games. On unfamiliar positions, the top choice got slightly worse even as log loss improved from 1.689 to 1.679. For a single move guess, the simpler repertoire blend did best overall. When choosing several lines to rehearse, top-three coverage favoured the full model.
+
+![Calibration with the Maia prior](maia.svg)
+
+In the full model's highest confidence bin, moves forecast at 96% on average were played 49 times out of 58 (84.5%). Treating the remaining branches as negligible would leave gaps in preparation. Points from different policies can overlap.
+
+The split holds games out from the player profile. I cannot rule out overlap with Maia's original pretraining data. The sample is small, the rating is fixed and the observations are dependent. These results describe the sample only. They do not measure Inter IIT accuracy or the effect of preparation on wins.
+
+[Maia results and calibration bins](maia-results.json) · [Recorded run](https://github.com/xLakshay1/ChessSimulator-InterIIT-Public/actions/runs/52014617117)
+
+## Control experiment with a uniform prior
+
 | Model | Top 1 | Top 3 | Mean negative log probability ↓ |
 |---|---:|---:|---:|
 | Uniform over legal moves | 2.26% | 6.77% | 3.407 |

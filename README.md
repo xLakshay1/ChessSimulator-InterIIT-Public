@@ -1,8 +1,8 @@
 # ChessSimulator — Inter IIT
 
-**Opponent-conditioned chess preparation: human move prediction, repertoire modelling and practical exploit search.**
+**[Try a position in your browser](https://xlakshay1.github.io/ChessSimulator-InterIIT-Public/)** · [Results on public games](docs/study.md) · [Run locally](#quick-start)
 
-I built the original simulator to prepare for my opponents at the Inter IIT Sports Meet, where I played Board 1 for IIT (ISM) Dhanbad and scored 5/6. I wanted to go beyond preparing for the engine's best response and instead rehearse the lines my next opponent was actually likely to play.
+I built the original simulator to prepare for my opponents at the Inter IIT Sports Meet, where I played Board 1 for IIT (ISM) Dhanbad and scored 5/6. I wanted to rehearse the lines my next opponent was actually likely to play.
 
 This repository is the generalized public implementation. It retains the probability model, training pipeline, exploit search and practice interface, but not the individual player archives or trained parameters from the tournament.
 
@@ -16,9 +16,15 @@ This repository is the generalized public implementation. It retains the probabi
 
 After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6, Stockfish 17.1 Lite at depth 15 rated 4.d3 at +0.29 and 4.d4 at +0.10. But after 4.d4 Bc5, White can take the bishop. How often would Black have to play that way for you to choose the sharper line?
 
-The demo compares three candidates using a hypothetical …Bc5 frequency and each baseline and precomputed scores. The full application below evaluates positions locally with a wider search.
+Using these precomputed scores, 4.d4 overtakes 4.d3 when the hypothetical chance of …Bc5 exceeds 19/423, about 4.5%. The slider applies the same probability to each candidate. The full application below evaluates positions locally with a wider search.
 
-**[Public game study and calibration plot](docs/study.md)** · In 665 held-out opening decisions, the model with a uniform prior ranked the played move first 24.1% of the time. It was underconfident. The study includes the split, ablations, a preparation miss and instructions for a separate Maia run.
+## Does the player history help?
+
+On 665 held-out opening decisions, the personalised model got **326 first choices right**, compared with **307 for Maia-3 alone**. It gained 22 correct guesses in familiar positions and lost three in new ones. The simpler repertoire blend actually got the most first choices right (328). The full model had the best top-three coverage and log loss.
+
+[Read the experiment, calibration plots and a preparation miss](docs/study.md) · [Reproduce the run](.github/workflows/public-study.yml)
+
+This small public sample is separate from my tournament games. The holdout applies to the player profiles. Maia's pretraining overlap is unknown.
 
 ## The problem
 
@@ -100,7 +106,7 @@ python train_profile.py
 python evaluate_profile.py --limit 250
 ```
 
-## Reproducible evaluation
+## Synthetic regression check
 
 The public release includes a seeded synthetic experiment to check the archive adaptation pipeline using a chronological 140-game training / 60-game holdout split (480 held-out moves).
 

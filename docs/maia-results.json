@@ -1,0 +1,546 @@
+{
+  "targets": 57,
+  "methods": {
+    "baseline": {
+      "n": 665,
+      "top1": 0.46165,
+      "top3": 0.75188,
+      "loss": 1.66675,
+      "calibration": [
+        {
+          "bin": 1,
+          "n": 7,
+          "predicted": 0.18398,
+          "observed": 0.14286
+        },
+        {
+          "bin": 2,
+          "n": 54,
+          "predicted": 0.25968,
+          "observed": 0.2963
+        },
+        {
+          "bin": 3,
+          "n": 153,
+          "predicted": 0.35027,
+          "observed": 0.2549
+        },
+        {
+          "bin": 4,
+          "n": 124,
+          "predicted": 0.44611,
+          "observed": 0.39516
+        },
+        {
+          "bin": 5,
+          "n": 97,
+          "predicted": 0.54811,
+          "observed": 0.4433
+        },
+        {
+          "bin": 6,
+          "n": 87,
+          "predicted": 0.62979,
+          "observed": 0.58621
+        },
+        {
+          "bin": 7,
+          "n": 56,
+          "predicted": 0.7474,
+          "observed": 0.67857
+        },
+        {
+          "bin": 8,
+          "n": 31,
+          "predicted": 0.83983,
+          "observed": 0.70968
+        },
+        {
+          "bin": 9,
+          "n": 56,
+          "predicted": 0.9589,
+          "observed": 0.85714
+        }
+      ]
+    },
+    "baseline_seen": {
+      "n": 88,
+      "top1": 0.51136,
+      "top3": 0.81818,
+      "loss": 1.51914,
+      "calibration": [
+        {
+          "bin": 2,
+          "n": 5,
+          "predicted": 0.26909,
+          "observed": 0.2
+        },
+        {
+          "bin": 3,
+          "n": 20,
+          "predicted": 0.3603,
+          "observed": 0.25
+        },
+        {
+          "bin": 4,
+          "n": 9,
+          "predicted": 0.43214,
+          "observed": 0.55556
+        },
+        {
+          "bin": 5,
+          "n": 7,
+          "predicted": 0.54187,
+          "observed": 0.28571
+        },
+        {
+          "bin": 6,
+          "n": 36,
+          "predicted": 0.6133,
+          "observed": 0.69444
+        },
+        {
+          "bin": 7,
+          "n": 5,
+          "predicted": 0.7333,
+          "observed": 0.4
+        },
+        {
+          "bin": 8,
+          "n": 2,
+          "predicted": 0.82881,
+          "observed": 0.5
+        },
+        {
+          "bin": 9,
+          "n": 4,
+          "predicted": 0.93256,
+          "observed": 1
+        }
+      ]
+    },
+    "book": {
+      "n": 665,
+      "top1": 0.49323,
+      "top3": 0.76541,
+      "loss": 1.59856,
+      "calibration": [
+        {
+          "bin": 1,
+          "n": 7,
+          "predicted": 0.18398,
+          "observed": 0.14286
+        },
+        {
+          "bin": 2,
+          "n": 52,
+          "predicted": 0.25963,
+          "observed": 0.28846
+        },
+        {
+          "bin": 3,
+          "n": 142,
+          "predicted": 0.34874,
+          "observed": 0.28169
+        },
+        {
+          "bin": 4,
+          "n": 138,
+          "predicted": 0.44694,
+          "observed": 0.42754
+        },
+        {
+          "bin": 5,
+          "n": 104,
+          "predicted": 0.54823,
+          "observed": 0.49038
+        },
+        {
+          "bin": 6,
+          "n": 58,
+          "predicted": 0.64226,
+          "observed": 0.55172
+        },
+        {
+          "bin": 7,
+          "n": 73,
+          "predicted": 0.74475,
+          "observed": 0.76712
+        },
+        {
+          "bin": 8,
+          "n": 35,
+          "predicted": 0.8414,
+          "observed": 0.74286
+        },
+        {
+          "bin": 9,
+          "n": 56,
+          "predicted": 0.96045,
+          "observed": 0.85714
+        }
+      ]
+    },
+    "book_seen": {
+      "n": 88,
+      "top1": 0.75,
+      "top3": 0.92045,
+      "loss": 1.00382,
+      "calibration": [
+        {
+          "bin": 2,
+          "n": 3,
+          "predicted": 0.27455,
+          "observed": 0
+        },
+        {
+          "bin": 3,
+          "n": 9,
+          "predicted": 0.34846,
+          "observed": 0.66667
+        },
+        {
+          "bin": 4,
+          "n": 23,
+          "predicted": 0.44561,
+          "observed": 0.65217
+        },
+        {
+          "bin": 5,
+          "n": 14,
+          "predicted": 0.5459,
+          "observed": 0.71429
+        },
+        {
+          "bin": 6,
+          "n": 7,
+          "predicted": 0.64831,
+          "observed": 0.85714
+        },
+        {
+          "bin": 7,
+          "n": 22,
+          "predicted": 0.73541,
+          "observed": 0.90909
+        },
+        {
+          "bin": 8,
+          "n": 6,
+          "predicted": 0.84536,
+          "observed": 0.83333
+        },
+        {
+          "bin": 9,
+          "n": 4,
+          "predicted": 0.95435,
+          "observed": 1
+        }
+      ]
+    },
+    "full": {
+      "n": 665,
+      "top1": 0.49023,
+      "top3": 0.77594,
+      "loss": 1.58748,
+      "calibration": [
+        {
+          "bin": 1,
+          "n": 7,
+          "predicted": 0.18348,
+          "observed": 0.14286
+        },
+        {
+          "bin": 2,
+          "n": 53,
+          "predicted": 0.26674,
+          "observed": 0.13208
+        },
+        {
+          "bin": 3,
+          "n": 132,
+          "predicted": 0.3509,
+          "observed": 0.33333
+        },
+        {
+          "bin": 4,
+          "n": 138,
+          "predicted": 0.44892,
+          "observed": 0.41304
+        },
+        {
+          "bin": 5,
+          "n": 104,
+          "predicted": 0.55069,
+          "observed": 0.44231
+        },
+        {
+          "bin": 6,
+          "n": 67,
+          "predicted": 0.64522,
+          "observed": 0.64179
+        },
+        {
+          "bin": 7,
+          "n": 68,
+          "predicted": 0.75652,
+          "observed": 0.73529
+        },
+        {
+          "bin": 8,
+          "n": 38,
+          "predicted": 0.84337,
+          "observed": 0.76316
+        },
+        {
+          "bin": 9,
+          "n": 58,
+          "predicted": 0.95996,
+          "observed": 0.84483
+        }
+      ]
+    },
+    "full_seen": {
+      "n": 88,
+      "top1": 0.76136,
+      "top3": 0.90909,
+      "loss": 0.9851,
+      "calibration": [
+        {
+          "bin": 2,
+          "n": 3,
+          "predicted": 0.2734,
+          "observed": 0
+        },
+        {
+          "bin": 3,
+          "n": 9,
+          "predicted": 0.35628,
+          "observed": 0.66667
+        },
+        {
+          "bin": 4,
+          "n": 22,
+          "predicted": 0.45403,
+          "observed": 0.72727
+        },
+        {
+          "bin": 5,
+          "n": 13,
+          "predicted": 0.54882,
+          "observed": 0.61538
+        },
+        {
+          "bin": 6,
+          "n": 9,
+          "predicted": 0.65266,
+          "observed": 0.88889
+        },
+        {
+          "bin": 7,
+          "n": 21,
+          "predicted": 0.74844,
+          "observed": 0.95238
+        },
+        {
+          "bin": 8,
+          "n": 6,
+          "predicted": 0.85446,
+          "observed": 0.83333
+        },
+        {
+          "bin": 9,
+          "n": 5,
+          "predicted": 0.94551,
+          "observed": 0.8
+        }
+      ]
+    },
+    "baseline_new": {
+      "n": 577,
+      "top1": 0.45407,
+      "top3": 0.74177,
+      "loss": 1.68926,
+      "calibration": [
+        {
+          "bin": 1,
+          "n": 7,
+          "predicted": 0.18398,
+          "observed": 0.14286
+        },
+        {
+          "bin": 2,
+          "n": 49,
+          "predicted": 0.25872,
+          "observed": 0.30612
+        },
+        {
+          "bin": 3,
+          "n": 133,
+          "predicted": 0.34876,
+          "observed": 0.25564
+        },
+        {
+          "bin": 4,
+          "n": 115,
+          "predicted": 0.4472,
+          "observed": 0.38261
+        },
+        {
+          "bin": 5,
+          "n": 90,
+          "predicted": 0.54859,
+          "observed": 0.45556
+        },
+        {
+          "bin": 6,
+          "n": 51,
+          "predicted": 0.64143,
+          "observed": 0.5098
+        },
+        {
+          "bin": 7,
+          "n": 51,
+          "predicted": 0.74878,
+          "observed": 0.70588
+        },
+        {
+          "bin": 8,
+          "n": 29,
+          "predicted": 0.84059,
+          "observed": 0.72414
+        },
+        {
+          "bin": 9,
+          "n": 52,
+          "predicted": 0.96092,
+          "observed": 0.84615
+        }
+      ]
+    },
+    "book_new": {
+      "n": 577,
+      "top1": 0.45407,
+      "top3": 0.74177,
+      "loss": 1.68926,
+      "calibration": [
+        {
+          "bin": 1,
+          "n": 7,
+          "predicted": 0.18398,
+          "observed": 0.14286
+        },
+        {
+          "bin": 2,
+          "n": 49,
+          "predicted": 0.25872,
+          "observed": 0.30612
+        },
+        {
+          "bin": 3,
+          "n": 133,
+          "predicted": 0.34876,
+          "observed": 0.25564
+        },
+        {
+          "bin": 4,
+          "n": 115,
+          "predicted": 0.4472,
+          "observed": 0.38261
+        },
+        {
+          "bin": 5,
+          "n": 90,
+          "predicted": 0.54859,
+          "observed": 0.45556
+        },
+        {
+          "bin": 6,
+          "n": 51,
+          "predicted": 0.64143,
+          "observed": 0.5098
+        },
+        {
+          "bin": 7,
+          "n": 51,
+          "predicted": 0.74878,
+          "observed": 0.70588
+        },
+        {
+          "bin": 8,
+          "n": 29,
+          "predicted": 0.84059,
+          "observed": 0.72414
+        },
+        {
+          "bin": 9,
+          "n": 52,
+          "predicted": 0.96092,
+          "observed": 0.84615
+        }
+      ]
+    },
+    "full_new": {
+      "n": 577,
+      "top1": 0.44887,
+      "top3": 0.75563,
+      "loss": 1.67935,
+      "calibration": [
+        {
+          "bin": 1,
+          "n": 7,
+          "predicted": 0.18348,
+          "observed": 0.14286
+        },
+        {
+          "bin": 2,
+          "n": 50,
+          "predicted": 0.26634,
+          "observed": 0.14
+        },
+        {
+          "bin": 3,
+          "n": 123,
+          "predicted": 0.35051,
+          "observed": 0.30894
+        },
+        {
+          "bin": 4,
+          "n": 116,
+          "predicted": 0.44796,
+          "observed": 0.35345
+        },
+        {
+          "bin": 5,
+          "n": 91,
+          "predicted": 0.55096,
+          "observed": 0.41758
+        },
+        {
+          "bin": 6,
+          "n": 58,
+          "predicted": 0.64406,
+          "observed": 0.60345
+        },
+        {
+          "bin": 7,
+          "n": 47,
+          "predicted": 0.76013,
+          "observed": 0.6383
+        },
+        {
+          "bin": 8,
+          "n": 32,
+          "predicted": 0.84129,
+          "observed": 0.75
+        },
+        {
+          "bin": 9,
+          "n": 53,
+          "predicted": 0.96133,
+          "observed": 0.84906
+        }
+      ]
+    }
+  },
+  "prior": "Maia-3 5m, 1800"
+}

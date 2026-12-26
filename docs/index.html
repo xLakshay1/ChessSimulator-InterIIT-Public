@@ -135,7 +135,7 @@
     <footer>
       Illustrative three-move comparison. Stockfish 17.1 Lite, depth 15, from
       White’s perspective. The slider assigns the same reply frequency after
-      every candidate and assigns the rest to the engine baseline for that
+      every candidate. The remaining weight goes to the engine baseline for that
       candidate. You can also inspect …d5 separately. These are hypothetical
       tendencies. The local simulator learns a separate distribution for each
       position and checks more replies.
@@ -168,16 +168,24 @@
         ((1 - p) * data[m].base + p * data[m].replies.Bc5) / 100;
       const top = moves.reduce((a, b) => (score(a) >= score(b) ? a : b));
       el("answer").textContent =
-        "Best of these three under your assumptions: 4." +
+        "Your best move in this example is 4." +
         top +
         ". Stockfish prefers 4.d3 against best play.";
       el("rows").replaceChildren(
         ...moves.map((m) =>
-          button("4." + m + "     +" + score(m).toFixed(2), move === m, () => {
-            move = m;
-            reply = "";
-            render();
-          }),
+          button(
+            "4." +
+              m +
+              "     " +
+              (score(m) >= 0 ? "+" : "") +
+              score(m).toFixed(2),
+            move === m,
+            () => {
+              move = m;
+              reply = "";
+              render();
+            },
+          ),
         ),
       );
       el("reply").replaceChildren(
