@@ -36,24 +36,23 @@ A conventional engine chooses moves assuming optimal replies. Against a particul
 
 For position $s$, let $q(m\mid s)$ be Maia-3's probability of legal move $m$. I use a time-weighted repertoire and color-relative move features to adapt this prior:
 
-$$
-\widetilde q(m\mid s)\propto q(m\mid s)\exp\big(\operatorname{clip}(\lambda\,\delta^\top f(s,m))\big)
-$$
+```math
+\widetilde q(m\mid s)\propto q(m\mid s)\exp\big(C_{[-1,1]}(\lambda\delta^\top f(s,m))\big)
+```
 
-$$
+```math
 p(m\mid s)=\frac{\alpha\widetilde q(m\mid s)+c_w(s,m)}{\alpha+\sum_{m'}c_w(s,m')}
-$$
+```
 
-Here $c_w$ is the weighted count of past moves in the same position and $f$ describes properties such as piece choice, destination, captures, checks and opening phase. The default empirical profile estimates feature corrections from chosen-versus-available moves. An optional regularized conditional-logit trainer estimates a more flexible likelihood-ratio correction.
+Throughout this section, $C_{[l,u]}(x)=\min(u,\max(l,x))$ clips a value to the indicated range. Here $c_w$ is the weighted count of past moves in the same position and $f$ describes properties such as piece choice, destination, captures, checks and opening phase. The default empirical profile estimates feature corrections from chosen-versus-available moves. An optional regularized conditional-logit trainer estimates a more flexible likelihood-ratio correction.
 
 ### 2. Exploit search
 
 Let $V^*$ be the engine's best evaluation at the current position, $V(a)$ its evaluation after candidate $a$, and $V(a,b)$ its evaluation after opponent reply $b$, all from the trainee's perspective.
 
-$$
-J(a)\approx\sum_{b\in B(a)}p(b\mid s_a)\,
-\operatorname{clip}_{[0,1000]}[V(a,b)-V(a)]-\max(0,V^*-V(a)).
-$$
+```math
+J(a)\approx\sum_{b\in B(a)}p(b\mid s_a) C_{[0,1000]}[V(a,b)-V(a)]-\max(0,V^{*}-V(a)).
+```
 
 The search considers a bounded shortlist of replies and reports probability coverage; unexamined mass contributes zero to this estimate. It rejects candidates costing more than 125 centipawns or losing a forced win, progressively deepens the Stockfish search, and optionally adds an approximate second-response gain. This is a practical ranking heuristic, not an exact game-theoretic optimum.
 
