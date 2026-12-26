@@ -1,260 +1,688 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  />
-  <title>Move four · Inter IIT Chess</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      background: #11221f;
-      color: #f2f0df;
-      margin: 0;
-      font: 16px/1.55 system-ui;
-    }
-    main {
-      max-width: 990px;
-      margin: auto;
-      padding: 4vw 5vw;
-    }
-    small,
-    a {
-      color: #aedaad;
-    }
-    h1 {
-      font: normal clamp(34px, 5vw, 58px)/1.1 Georgia;
-      margin: 16px 0;
-    }
-    section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5%;
-      margin: 32px 0;
-    }
-    #board {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      aspect-ratio: 1;
-      container-type: inline-size;
-    }
-    i {
-      font:
-        normal 10cqw/1 "DejaVu Sans",
-        "Arial Unicode MS",
-        serif;
-      display: grid;
-      place-items: center;
-      background: #eae0be;
-      color: #16231f;
-    }
-    i.dark {
-      background: #729480;
-    }
-    i.last {
-      background: #dbbb58;
-    }
-    i.white {
-      color: #fff;
-      text-shadow: 0 1px 2px #000;
-      -webkit-text-stroke: 0.24cqw #152620;
-    }
-    button {
-      border: 1px solid #68897a;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-      border-radius: 6px;
-      padding: 8px 14px;
-      cursor: pointer;
-    }
-    button[aria-pressed="true"] {
-      background: #caeaae;
-      color: #11221f;
-    }
-    input {
-      width: 100%;
-      accent-color: #caeaae;
-    }
-    p {
-      max-width: 72ch;
-    }
-    #rows button {
-      display: flex;
-      width: 100%;
-      justify-content: space-between;
-      margin: 8px 0;
-    }
-    footer {
-      border-top: 1px solid #527069;
-      padding-top: 16px;
-      font-size: 14px;
-      color: #bbcfc4;
-    }
-    output {
-      float: right;
-    }
-    @media (max-width: 700px) {
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Move four · Inter IIT Chess</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #111214;
+        color: #f1f0ec;
+        font:
+          15px/1.45 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        background: #18191c;
+        border-bottom: 1px solid #2b2c30;
+      }
+      main,
+      nav {
+        width: min(calc(100% - 56px), 1120px, calc(65vh + 480px));
+        margin: auto;
+      }
+      nav,
+      .spread,
+      .brand,
+      #reply,
+      #compare {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      nav {
+        height: 60px;
+      }
+      .brand {
+        font-weight: 650;
+        font-size: 18px;
+        letter-spacing: -0.5px;
+      }
+      a {
+        font-size: 14px;
+        text-decoration: none;
+        color: #d6d5d4;
+      }
+      h1,
+      h2 {
+        margin: 0;
+        font-weight: 600;
+        letter-spacing: -0.6px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      .moves {
+        margin: 5px 0 14px;
+        word-spacing: 6px;
+        font-size: 15px;
+      }
+      em {
+        color: #969798;
+        font-style: normal;
+      }
+      em + em {
+        margin-left: 10px;
+      }
+      small {
+        color: #c8c6c4;
+        background: #26272a;
+        font: 13px monospace;
+        padding: 3px 7px;
+        border-radius: 4px;
+      }
       section {
-        display: block;
+        display: grid;
+        grid-template-columns: minmax(0, 1.22fr) minmax(356px, 1fr);
+        gap: clamp(24px, 3vw, 46px);
+        align-items: start;
+        margin: 26px 0 16px;
       }
       #board {
-        margin-bottom: 20px;
+        width: 100%;
+        display: grid;
+        grid-template: repeat(8, minmax(0, 1fr)) / repeat(8, minmax(0, 1fr));
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 6px;
       }
-      main {
-        padding: 22px;
+      .square {
+        min-width: 0;
+        min-height: 0;
+        position: relative;
+        background: #f0dabe;
+        display: grid;
+        place-items: center;
       }
-    }
-  </style>
-  <main>
-    <small>INTER IIT CHESS &nbsp; / &nbsp; OPENING LAB &nbsp; 01</small>
-    <h1>What if Black plays …Bc5?</h1>
-    <p>
-      1. e4 e5 &nbsp; 2. Nf3 Nc6 &nbsp; 3. Bc4 Nf6<br />White has three
-      candidate moves. Change how often Black plays …Bc5 and see when it pays to
-      depart from the engine’s favourite.
-    </p>
-    <section>
-      <div>
-        <div id="board" role="img"></div>
-        <p id="pos"></p>
-        <div id="reply"></div>
-      </div>
-      <div>
-        <label for="freq">Chance of …Bc5 <output id="pct"></output></label>
-        <input type="range" value="35" min="0" max="100" id="freq" />
-        <p id="answer" aria-live="polite"></p>
-        <small>SELECT A LINE &nbsp; / &nbsp; EXPECTED SCORE IN PAWNS</small>
-        <div id="rows"></div>
-        <p id="detail"></p>
-        <button id="reset">Reset position</button>
-      </div>
-    </section>
-    <footer>
-      Illustrative three-move comparison. Stockfish 17.1 Lite, depth 15, from
-      White’s perspective. The slider assigns the same reply frequency after
-      every candidate. The remaining weight goes to the engine baseline for that
-      candidate. You can also inspect …d5 separately. These are hypothetical
-      tendencies. The local simulator learns a separate distribution for each
-      position and checks more replies.
-      <a href="https://github.com/xLakshay1/ChessSimulator-InterIIT-Public"
-        >Code and full simulator ↗</a
-      >
-    </footer>
-  </main>
-  <script>
-    const data = {
-      d3: { base: 29, replies: { d5: 63, Bc5: 25, Nxe4: 416 } },
-      Ng5: { base: -14, replies: { d5: 12, Bc5: 124, Nxe4: 123 } },
-      d4: { base: 10, replies: { d5: 102, Bc5: 429, Nxe4: 82 } },
-    };
-    const el = (id) => document.getElementById(id),
-      moves = Object.keys(data);
-    let move = "d4",
-      reply = "";
-    function button(label, selected, action) {
-      const b = document.createElement("button");
-      b.textContent = label;
-      b.setAttribute("aria-pressed", selected);
-      b.onclick = action;
-      return b;
-    }
-    function render() {
-      const p = Number(el("freq").value) / 100;
-      el("pct").value = Math.round(p * 100) + "%";
-      const score = (m) =>
-        ((1 - p) * data[m].base + p * data[m].replies.Bc5) / 100;
-      const top = moves.reduce((a, b) => (score(a) >= score(b) ? a : b));
-      el("answer").textContent =
-        "Your best move in this example is 4." +
-        top +
-        ". Stockfish prefers 4.d3 against best play.";
-      el("rows").replaceChildren(
-        ...moves.map((m) =>
-          button(
-            "4." +
-              m +
-              "     " +
-              (score(m) >= 0 ? "+" : "") +
-              score(m).toFixed(2),
-            move === m,
-            () => {
-              move = m;
-              reply = "";
-              render();
-            },
-          ),
-        ),
-      );
-      el("reply").replaceChildren(
-        ...["", "d5", "Bc5"].map((r) =>
-          button(r ? "…" + r : "After White", r === reply, () => {
-            reply = r;
-            render();
-          }),
-        ),
-      );
-      const cells = [
-        ..."r.bqkb.rpppp.ppp..n..n......p.....B.P........N..PPPP.PPPRNBQK..R",
+      .dark {
+        background: #b78662;
+      }
+      .last {
+        background: #ffe681;
+      }
+      .dark.last {
+        background: #e3b740;
+      }
+      .square svg {
+        display: block;
+        width: 93%;
+        height: 93%;
+        position: absolute;
+        pointer-events: none;
+      }
+      .square span {
+        position: absolute;
+        font-size: clamp(8px, 1vw, 11px);
+        font-weight: 700;
+        color: #835a3d;
+        line-height: 1;
+      }
+      .dark span {
+        color: #fff0d3;
+      }
+      .rank {
+        top: 3px;
+        left: 3px;
+      }
+      .file {
+        bottom: 3px;
+        right: 3px;
+      }
+      button {
+        min-height: 42px;
+        background: #26272b;
+        border: 1px solid transparent;
+        border-radius: 7px;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        touch-action: manipulation;
+        padding: 8px;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 2px solid #fac77b;
+        outline-offset: 3px;
+      }
+      button:hover {
+        background: #323337;
+      }
+      button[aria-pressed="true"] {
+        background: #3c3327;
+        border-color: #af8451;
+        color: #ffcf88;
+      }
+      #reply button,
+      #compare div {
+        flex: 1;
+        min-width: 0;
+      }
+      #reply {
+        gap: 6px;
+      }
+      #pos {
+        margin: 10px 0;
+        font-size: 15px;
+      }
+      #eval {
+        color: #c4c5ca;
+      }
+      article {
+        background: #1c1d21;
+        border-radius: 14px;
+        border: 1px solid #313236;
+        overflow: hidden;
+      }
+      article > .spread,
+      .block,
+      details {
+        padding: 20px 24px;
+      }
+      article > .spread {
+        padding-block: 12px;
+      }
+      .block,
+      details {
+        border-top: 1px solid #313236;
+      }
+      #reset {
+        font-size: 14px;
+        color: #c5c6ca;
+        padding: 4px 12px;
+        min-height: 34px;
+      }
+      label {
+        color: #d5d5d7;
+      }
+      label b {
+        color: white;
+      }
+      output {
+        font-weight: 600;
+        font-size: 22px;
+        color: #ffca80;
+      }
+      #freq {
+        appearance: none;
+        width: 100%;
+        height: 32px;
+        margin: 0;
+        display: block;
+        cursor: pointer;
+        background: transparent;
+        touch-action: pan-y;
+      }
+      #freq::-webkit-slider-runnable-track {
+        height: 5px;
+        border-radius: 4px;
+        background: linear-gradient(
+          to right,
+          #edb86e var(--v),
+          #424348 var(--v)
+        );
+      }
+      #freq::-webkit-slider-thumb {
+        appearance: none;
+        width: 17px;
+        height: 17px;
+        background: #ffcf88;
+        border-radius: 50%;
+        margin-top: -6px;
+        box-shadow: 0 0 0 3px #1c1d21;
+      }
+      #freq::-moz-range-track {
+        height: 5px;
+        background: #424348;
+      }
+      #freq::-moz-range-progress {
+        background: #edb86e;
+        height: 5px;
+      }
+      #freq::-moz-range-thumb {
+        background: #ffcf88;
+        border: 0;
+      }
+      .scale {
+        font-size: 12px;
+        color: #aaaab3;
+      }
+      #compare {
+        margin-top: 18px;
+      }
+      #compare div + div {
+        border-left: 1px solid #393a40;
+        padding-left: 20px;
+      }
+      #compare span {
+        color: #bdbec6;
+        font-size: 14px;
+      }
+      #compare strong {
+        display: block;
+        font-size: 26px;
+      }
+      #top {
+        color: #ffca80;
+      }
+      .caption {
+        color: #b8b9c0;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+      #rows {
+        display: grid;
+        gap: 7px;
+      }
+      #rows button {
+        display: grid;
+        grid-template-columns: 54px 1fr 60px;
+        align-items: center;
+        text-align: left;
+        padding: 12px 14px;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 16px;
+      }
+      #rows span {
+        text-align: right;
+        font:
+          15px ui-monospace,
+          monospace;
+      }
+      #rows i {
+        height: 5px;
+        background: #434348;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      #rows i:after {
+        display: block;
+        content: "";
+        height: 100%;
+        width: var(--size);
+        background: #acafb9;
+        border-radius: 4px;
+      }
+      #rows [aria-pressed="true"] i:after {
+        background: #ffca80;
+      }
+      #detail {
+        min-height: 117px;
+      }
+      #detail b {
+        font-size: 15px;
+      }
+      p {
+        margin: 8px 0 0;
+        color: #bfc0c6;
+      }
+      summary {
+        cursor: pointer;
+        color: #e2e2e5;
+      }
+      footer {
+        font-size: 13px;
+        color: #a8a8ad;
+        margin-bottom: 16px;
+      }
+      @media (max-width: 800px) {
+        main,
+        nav {
+          width: min(92%, 500px);
+        }
+        section {
+          display: block;
+          margin-top: 14px;
+        }
+        article {
+          margin-top: 16px;
+        }
+        article > .spread,
+        .block,
+        details {
+          padding: 14px 16px;
+        }
+        nav {
+          height: 50px;
+        }
+        .brand {
+          font-size: 16px;
+          gap: 5px;
+        }
+        a {
+          font-size: 13px;
+        }
+        h1,
+        h2 {
+          font-size: 19px;
+        }
+        #rows button {
+          padding: 9px 12px;
+        }
+        #detail {
+          min-height: 130px;
+        }
+        .moves {
+          font-size: 14px;
+        }
+        #pos {
+          margin: 7px 0;
+        }
+        #compare {
+          margin-top: 10px;
+        }
+        #compare strong {
+          font-size: 22px;
+        }
+        #board {
+          max-width: min(100%, 54svh);
+          margin: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+    >
+      <defs>
+        <g id="foot">
+          <path d="M10 34H38L41 41H7Z" />
+          <path d="M10 37H38" stroke="currentColor" />
+        </g>
+        <g id="p">
+          <path d="M15 34Q21 25 20 21A8 8 0 1 1 28 21Q27 25 33 34Z" />
+          <use href="#foot" />
+        </g>
+        <g id="r">
+          <path
+            d="M13 34L15 18L10 14V6H16V10H21V6H27V10H32V6H38V14L33 18L35 34Z"
+          />
+          <path d="M15 18H33M14 30H34" stroke="currentColor" />
+          <use href="#foot" />
+        </g>
+        <g id="b">
+          <circle cx="24" cy="6" r="3" />
+          <path d="M12 34Q19 30 17 27Q5 20 24 9Q43 20 31 27Q29 30 36 34Z" />
+          <path d="M17 27H31M29 13L23 20" stroke="currentColor" />
+          <use href="#foot" />
+        </g>
+        <g id="n">
+          <path
+            d="M13 34Q28 25 23 19L13 26L7 22L16 10L16 5L22 8L28 5L29 10Q39 14 37 34Z"
+          />
+          <circle cx="18" cy="15" r="1.5" fill="currentColor" stroke="none" />
+          <path d="M28 13Q35 18 33 30" stroke="currentColor" fill="none" />
+          <use href="#foot" />
+        </g>
+        <g id="q">
+          <path
+            d="M13 34L6 13L17 22L15 9L22 19L24 6L27 19L34 9L32 22L42 13L35 34Z"
+          />
+          <path d="M13 29Q24 26 35 29" stroke="currentColor" />
+          <circle cx="6" cy="12" r="2.2" />
+          <circle cx="15" cy="8" r="2.2" />
+          <circle cx="24" cy="5" r="2.2" />
+          <circle cx="34" cy="8" r="2.2" />
+          <circle cx="42" cy="12" r="2.2" />
+          <use href="#foot" />
+        </g>
+        <g id="k">
+          <path d="M24 3V15M19 8H29" stroke-width="3" />
+          <path
+            d="M13 34Q13 30 10 26C2 13 15 12 21 19Q18 13 24 11Q30 13 27 19C33 12 46 13 38 26Q35 30 35 34Z"
+          />
+          <path
+            d="M13 30Q24 26 35 30M21 19L24 25L27 19"
+            fill="none"
+            stroke="currentColor"
+          />
+          <use href="#foot" />
+        </g>
+      </defs>
+    </svg>
+    <header>
+      <nav>
+        <div class="brand">
+          <svg
+            viewBox="0 0 48 48"
+            width="30"
+            height="30"
+            fill="#fac77b"
+            color="#19191b"
+            stroke="#fac77b"
+            stroke-width="2"
+          >
+            <use href="#n" /></svg
+          >Inter IIT Chess
+        </div>
+        <a href="https://github.com/xLakshay1/ChessSimulator-InterIIT-Public"
+          >View on GitHub</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section>
+        <div class="left">
+          <div class="spread">
+            <h1>Two Knights Defence</h1>
+            <small>C55</small>
+          </div>
+          <div class="moves">
+            <em>1.</em> e4 e5 <em>2.</em> Nf3 Nc6 <em>3.</em> Bc4 Nf6
+          </div>
+          <div id="board" role="img"></div>
+          <div class="spread" id="pos">
+            <b id="line"></b><span id="eval"></span>
+          </div>
+          <div id="reply" role="group" aria-label="Black reply">
+            <button>After White</button><button>…d5</button
+            ><button>…Bc5</button>
+          </div>
+        </div>
+        <article>
+          <div class="spread">
+            <h2>Opening analysis</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <div class="block">
+            <div class="spread">
+              <label for="freq">Chance of Black playing <b>…Bc5</b></label
+              ><output id="pct" for="freq"></output>
+            </div>
+            <input type="range" value="35" min="0" max="100" id="freq" />
+            <div class="spread scale">
+              <span>0%</span><span>50%</span><span>100%</span>
+            </div>
+            <div id="compare">
+              <div><span>Stockfish</span><strong>4.d3</strong></div>
+              <div>
+                <span>Expected best</span
+                ><strong id="top" aria-live="polite"></strong>
+              </div>
+            </div>
+          </div>
+          <div class="block">
+            <div class="spread caption">
+              <span id="choose">White’s move</span><span>Expected eval</span>
+            </div>
+            <div id="rows" role="group" aria-labelledby="choose">
+              <button>4.d3<i></i><span></span></button
+              ><button>4.Ng5<i></i><span></span></button
+              ><button>4.d4<i></i><span></span></button>
+            </div>
+          </div>
+          <div id="detail" class="block">
+            <b id="summary"></b>
+            <p id="why"></p>
+          </div>
+          <details>
+            <summary>How the scores work</summary>
+            <p>
+              Choose a White move and a Black reply to see the position. The
+              board shows that line’s evaluation in pawns. The slider adjusts
+              the expected scores for all three moves without changing the
+              position.
+            </p>
+            <p>
+              The example weights …Bc5 by the selected frequency and uses the
+              engine baseline for the rest. At about 4.5%, 4.d4 overtakes 4.d3.
+              The full local simulator learns separate reply frequencies from
+              games.
+            </p>
+          </details>
+        </article>
+      </section>
+      <footer>
+        Stockfish 17.1 Lite &nbsp; · &nbsp; Depth 15 &nbsp; · &nbsp; Scores from
+        White’s perspective
+      </footer>
+    </main>
+    <script>
+      const el = (id) => document.getElementById(id);
+      const data = {
+        d3: [29, 63, 25],
+        Ng5: [-14, 12, 124],
+        d4: [10, 102, 429],
+      };
+      const moves = Object.keys(data),
+        replies = ["", "d5", "Bc5"];
+      const notes = [
+        "The pawn on d3 supports e4 and opens a diagonal for the bishop on c1.",
+        "The knight on g5 and bishop on c4 both attack f7.",
+        "After 4.d4 Bc5, White can take the bishop with 5.dxc5.",
       ];
-      const [from, to] = { d4: [51, 35], d3: [51, 43], Ng5: [45, 30] }[move];
-      cells[to] = cells[from];
-      cells[from] = ".";
-      let mark = [from, to];
-      if (reply) {
-        mark = reply === "d5" ? [11, 27] : [5, 26];
-        cells[mark[1]] = cells[mark[0]];
-        cells[mark[0]] = ".";
+      const buttons = Array.from(el("rows").children),
+        branches = Array.from(el("reply").children);
+      let move = 2,
+        reply = 0;
+      const start =
+        "r.bqkb.rpppp.ppp..n..n......p.....B.P........N..PPPP.PPPRNBQK..R";
+      const tiles = Array.from(start, (_, i) => {
+        const square = document.createElement("div");
+        square.className = "square" + ((i + (i >> 3)) % 2 ? " dark" : "");
+        square.innerHTML =
+          '<svg viewBox="0 0 48 48" stroke="#1d1c21" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><use/></svg>';
+        if (i % 8 === 0)
+          square.insertAdjacentHTML(
+            "beforeend",
+            '<span class="rank">' + (8 - (i >> 3)) + "</span>",
+          );
+        if (i >= 56)
+          square.insertAdjacentHTML(
+            "beforeend",
+            '<span class="file">' + "abcdefgh"[i % 8] + "</span>",
+          );
+        el("board").append(square);
+        return square;
+      });
+      const fmt = (n) => (n > 0 ? "+" : "") + (n / 100).toFixed(2);
+      function forecast() {
+        const percent = Number(el("freq").value);
+        el("pct").value = percent + "%";
+        const values = moves.map((m) => {
+          const [base, , bc5] = data[m];
+          return (base * (100 - percent) + bc5 * percent) / 100;
+        });
+        el("freq").style.setProperty("--v", percent + "%");
+        const max = Math.max(...values.map(Math.abs));
+        values.forEach((v, i) => {
+          buttons[i].querySelector("span").textContent = fmt(v);
+          buttons[i]
+            .querySelector("i")
+            .style.setProperty("--size", (100 * Math.max(0, v)) / max + "%");
+        });
+        el("top").textContent =
+          "4." + moves[values.indexOf(Math.max(...values))];
       }
-      const names = "kqrbnp";
-      el("board").replaceChildren(
-        ...cells.map((c, i) => {
-          const tile = document.createElement("i");
-          tile.className =
-            ((i + Math.floor(i / 8)) % 2 ? "dark " : "") +
-            (mark.includes(i) ? "last " : "") +
-            (c === c.toUpperCase() ? "white" : "");
-          tile.textContent =
-            c === "."
-              ? ""
-              : String.fromCharCode(9818 + names.indexOf(c.toLowerCase()));
-          return tile;
-        }),
+      function position() {
+        const cells = [...start];
+        function play([a, b]) {
+          cells[b] = cells[a];
+          cells[a] = ".";
+          return [a, b];
+        }
+        let last = play(
+          [
+            [51, 43],
+            [45, 30],
+            [51, 35],
+          ][move],
+        );
+        if (reply) last = play(reply === 1 ? [11, 27] : [5, 26]);
+        tiles.forEach((tile, i) => {
+          tile.classList.toggle("last", last.includes(i));
+          const c = cells[i];
+          if (tile.dataset.piece === c) return;
+          tile.dataset.piece = c;
+          const use = tile.querySelector("use"),
+            white = c === c.toUpperCase();
+          if (c === ".") use.removeAttribute("href");
+          else use.setAttribute("href", "#" + c.toLowerCase());
+          use.setAttribute("fill", white ? "#fffdf6" : "#1d1c21");
+          use.style.color = white ? "#1d1c21" : "#d6d2ce";
+        });
+        buttons.forEach((b, i) => b.setAttribute("aria-pressed", i === move));
+        branches.forEach((b, i) => b.setAttribute("aria-pressed", i === reply));
+        const m = moves[move],
+          line = ("4." + m + " " + replies[reply]).trim();
+        el("board").setAttribute(
+          "aria-label",
+          "Two Knights Defence after " + line,
+        );
+        el("line").textContent = line;
+        el("eval").textContent = fmt(data[m][reply]) + " pawns";
+        el("summary").textContent =
+          "4." +
+          m +
+          " · " +
+          fmt(data[m][0]) +
+          " baseline · " +
+          fmt(data[m][2]) +
+          " after …Bc5";
+        el("why").textContent = notes[move];
+      }
+      buttons.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            move = i;
+            position();
+          }),
       );
-      const line = "4." + move + " " + reply;
-      el("board").setAttribute(
-        "aria-label",
-        "Two Knights Defence after " + line,
+      branches.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            reply = i;
+            position();
+          }),
       );
-      el("pos").textContent =
-        line +
-        "  ·  " +
-        ((reply ? data[move].replies[reply] : data[move].base) / 100).toFixed(
-          2,
-        ) +
-        " pawns";
-      const r = data[move].replies;
-      el("detail").textContent =
-        "After 4." +
-        move +
-        ", the baseline is " +
-        (data[move].base / 100).toFixed(2) +
-        " and …Bc5 gives +" +
-        (r.Bc5 / 100).toFixed(2) +
-        ". " +
-        (move === "d4"
-          ? "After …Bc5, 5.dxc5 takes the bishop."
-          : "Try the other candidates to compare the same replies.");
-    }
-    el("freq").oninput = render;
-    el("reset").onclick = () => {
-      move = "d4";
-      reply = "";
-      el("freq").value = 35;
-      render();
-    };
-    render();
-  </script>
+      el("freq").oninput = forecast;
+      el("reset").onclick = () => {
+        move = 2;
+        reply = 0;
+        el("freq").value = 35;
+        position();
+        forecast();
+      };
+      position();
+      forecast();
+    </script>
+  </body>
 </html>
