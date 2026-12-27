@@ -50,7 +50,7 @@ html = html[: html.index("<nav")] + """
 <button id="explain">Compare profiles</button>
 <a href="https://github.com/xLakshay1/ChessSimulator-InterIIT-Public">Source</a>
 </nav>""" + html[html.index("</nav>") + 6 :]
-html = html.replace("</head>", '<link rel="stylesheet" href="./web.css"></head>')
+html = html.replace("</head>", '<link rel="stylesheet" href="./web.css?v=2"></head>')
 html = html.replace(
     'id="personalizedLabel" hidden>Personalized prediction',
     'id="personalizedLabel" hidden>Synthetic games · Maia-3',
@@ -64,7 +64,7 @@ html = html[: html.index('<script src="./runtime-config')] + """
 <p>Both profiles are fictional. Their move probabilities come from the same Maia-3 5M prior at 1800, adjusted with different generated games. The browser uses Stockfish 17.1 Lite for each line. Scores are in pawns from Black’s side.</p>
 <p>For each candidate, multiply each reply’s probability by the evaluation gain over best defence, then subtract the engine cost of the candidate once. Gains are capped at ten pawns. Replies outside the shortlist contribute zero. A rare mistake can dominate the score, so check the sample count and the strongest defence before committing.</p>
 <a href="https://github.com/xLakshay1/ChessSimulator-InterIIT-Public/blob/main/THIRD_PARTY_NOTICES.md">Source and licences</a> · <a href="./stockfish-license.txt">GPL</a> · <a href="./authors.txt">Authors</a> · <a href="./chess-license.txt">chess.js</a> · <a href="./vendor/chessground/LICENSE">Chessground</a> · <a href="./stockfish-source.zip">Stockfish.js source</a></dialog>
-<script type="module" src="./app.js"></script></body></html>"""
+<script type="module" src="./app.js?v=2"></script></body></html>"""
 (out / "index.html").write_text(html)
 
 js = (root / "board.js").read_text()
@@ -114,6 +114,12 @@ js = js[: js.rindex("try {\n  const saved = JSON.parse(localStorage")]
 js = js.replace(
     "latestByPosition.set(positionKey(state), state.analysis);",
     'latestByPosition.set(positionKey(state), state.analysis); if ($("compare").open) refreshComparison();',
+)
+# Keep the current move visible inside the notation pane. scrollIntoView
+# also scrolls the entire page on phones, taking the board out of reach.
+js = js.replace(
+    'selected.scrollIntoView({ block: "nearest" });',
+    'out.scrollTop += top < 0 ? top : top + 32 - out.clientHeight;',
 )
 profiles = json.loads((web / "profiles.json").read_text())
 (out / "app.js").write_text(

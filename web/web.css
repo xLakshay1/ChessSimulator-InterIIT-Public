@@ -186,4 +186,214 @@
   color: #dbffeb;
   border-left: 3px solid var(--accent);
 }
-.cg-wrap coords.ranks coord { transform: none; }
+.cg-wrap coords.ranks coord {
+  transform: none;
+}
+
+/* The desktop header has a fixed height. Allow controls to wrap above the board. */
+@media (max-width: 1050px) {
+  .top {
+    height: auto;
+  }
+  body {
+    height: auto;
+  }
+}
+@media (max-width: 899px) {
+  .top {
+    position: relative;
+    padding: 4px 2vw 7px;
+    gap: 3px;
+  }
+  .top .brand {
+    line-height: 32px;
+  }
+  .top nav {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .top nav a {
+    position: absolute;
+    top: 2px;
+    right: 2vw;
+  }
+  .top nav button,
+  .top nav select {
+    min-width: 0;
+    min-height: 40px;
+    padding: 4px 1px;
+    font-size: 13px;
+    grid-column: span 2;
+  }
+  .top nav button {
+    background: #232f34;
+    border-radius: 4px;
+  }
+  .top nav button[aria-pressed="true"] {
+    background: #26443e;
+  }
+  .top nav #scenario {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+    width: 100%;
+    padding-left: 8px;
+    font-size: 16px;
+  }
+  .top nav #restart {
+    grid-column: 5 / span 2;
+    grid-row: 2;
+  }
+  .top nav #explain {
+    color: var(--accent);
+  }
+  main {
+    gap: 10px;
+    margin: 4px auto;
+  }
+  article {
+    width: min(96vw, 620px);
+    margin: 0 auto;
+  }
+  aside {
+    margin: 0;
+  }
+  #board {
+    touch-action: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+  .player {
+    font-size: 14px;
+    padding-left: 22px;
+  }
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) 2.3fr 1.15fr 1.3fr;
+    gap: 4px;
+  }
+  .toolbar .action {
+    min-height: 40px;
+    min-width: 0;
+    padding: 3px 1px;
+    font-size: 13px;
+  }
+  .toolbar #first,
+  .toolbar #prev,
+  .toolbar #next,
+  .toolbar #last {
+    font-size: 19px;
+  }
+  #extraTools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    grid-column: 1/-1;
+  }
+  #extraTools .action {
+    padding: 4px 8px;
+  }
+  #keyboard input,
+  dialog input,
+  dialog textarea {
+    font-size: 16px;
+  }
+  .practiceControls .action,
+  .treeHeader .action,
+  .detailTabs button,
+  #compare button,
+  .detailPanel button,
+  #quickStop,
+  #settingsToggle {
+    min-height: 36px;
+  }
+  #compare .treeHeader {
+    z-index: 1;
+  }
+  #compare .treeHeader h2 {
+    min-width: 0;
+    font-size: 16px;
+  }
+  #compare .treeHeader button {
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+  #compare {
+    overscroll-behavior: contain;
+  }
+  #liveAnalysis summary,
+  .exploitScore {
+    padding: 5px 0;
+  }
+  .notation {
+    max-height: 175px;
+  }
+  .detailTabs {
+    gap: 4px;
+  }
+  .detailTabs .action {
+    flex: 1;
+    padding: 4px 2px;
+  }
+  .practiceControls #personalizedLabel {
+    flex-basis: 100%;
+  }
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+}
+@media (max-width: 1050px) and (orientation: landscape) and (max-height: 540px) {
+  .top .brand {
+    display: none;
+  }
+  .top nav {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .top nav #scenario {
+    width: auto;
+    flex: 1;
+    font-size: 13px;
+  }
+  .top nav a {
+    position: static;
+  }
+  .top nav button,
+  .top nav a {
+    font-size: 12px;
+    padding: 3px;
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: 98vw;
+    max-width: none;
+  }
+  article {
+    width: min(100%, calc(100svh - 66px));
+    align-self: start;
+    margin: 0 auto;
+  }
+  .toolbar {
+    display: flex;
+  }
+  .toolbar .action {
+    flex: auto;
+    padding: 2px 5px;
+  }
+}
+@media (max-width: 899px) {
+  aside {
+    overflow: clip;
+  }
+  #liveAnalysis .pv {
+    max-width: 100%;
+  }
+  #liveAnalysis .pv button {
+    min-height: 32px;
+  }
+  #board {
+    -webkit-user-select: none;
+  }
+}

@@ -237,3 +237,30 @@ $("depth").value = 13;
 $("blind").checked = false;
 document.body.classList.remove("blind-mode");
 restartLine();
+
+// Keep less frequent controls reachable without crowding the board on phones.
+const mobileBoard = matchMedia("(max-width: 899px)");
+const extra = document.createElement("div");
+extra.id = "extraTools";
+const more = document.createElement("button");
+more.className = "action";
+more.textContent = "More";
+more.setAttribute("aria-controls", extra.id);
+function toggleTools(open) {
+  extra.hidden = !open;
+  more.setAttribute("aria-expanded", String(open));
+}
+more.onclick = () => toggleTools(extra.hidden);
+function arrangeTools() {
+  if (mobileBoard.matches) {
+    $("flip").after(more, extra);
+    extra.append($("export"), $("copyFen"), $("reset"), $("keyboard"));
+    toggleTools(false);
+  } else {
+    $("flip").after(...extra.children);
+    extra.remove();
+    more.remove();
+  }
+}
+mobileBoard.addEventListener("change", arrangeTools);
+if (mobileBoard.matches) arrangeTools();
